@@ -9,6 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/rix1337/basalt-ada-unraid/issues</Support>
   <Project>https://github.com/rix1337/basalt-ada-unraid</Project>
+  <ReadMe>https://github.com/rix1337/basalt-ada-unraid#readme</ReadMe>
   <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/refs/heads/main/rix1337/basalt-ada.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rix1337/basalt-ada-unraid/refs/heads/main/BasaltAda.png</Icon>
   <Overview>Basalt-Ada local inference server for engine-compatible .basalt packs. See project documentation for supported packs, model-specific context and vision settings, and the bundled Mix-31G GGUF conversion path.</Overview>
