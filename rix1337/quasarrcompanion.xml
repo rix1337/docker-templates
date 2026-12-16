@@ -32,15 +32,12 @@ Optional: sign up for https://2captcha.com/?from=27506687 and provide your API K
   <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/quasarrcompanion" Mode="rw" Description="Persistent QuasarrCompanion state including cached GitHub auth token and browser error log." Type="Path" Display="advanced-hide" Required="true" Mask="false">/mnt/user/appdata/quasarrcompanion</Config>
   <Config Name="Quasarr URL" Target="QUASARR_URL" Default="http://192.168.0.1:8080" Mode="" Description="Local URL of Quasarr including protocol and port (for example http://192.168.0.1:8080)." Type="Variable" Display="always" Required="true" Mask="false">http://192.168.0.1:8080</Config>
   <Config Name="Quasarr API Key" Target="QUASARR_API_KEY" Default="" Mode="" Description="Copy the API key from Overview in Quasarr under Settings → API." Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="2Captcha API Key" Target="APIKEY_2CAPTCHA" Default="" Mode="" Description="Optional API key for 2Captcha. Also enables the 2Captcha reCAPTCHA fallback in the embedded browser API. https://2captcha.com/?from=27506687" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="2Captcha API Key" Target="APIKEY_2CAPTCHA" Default="" Mode="" Description="Optional API key for 2Captcha CAPTCHA solving. https://2captcha.com/?from=27506687" Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="DeathByCaptcha Token" Target="DEATHBYCAPTCHA_TOKEN" Default="" Mode="" Description="Optional token for DeathByCaptcha service." Type="Variable" Display="advanced-hide" Required="false" Mask="true"/>
-  <Config Name="Proxy URL" Target="PROXY_URL" Default="" Mode="" Description="Optional proxy for browser traffic, for example http://192.168.1.1:8080." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
-  <Config Name="Proxy Username" Target="PROXY_USERNAME" Default="" Mode="" Description="Optional username for the proxy." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
-  <Config Name="Proxy Password" Target="PROXY_PASSWORD" Default="" Mode="" Description="Optional password for the proxy." Type="Variable" Display="advanced-hide" Required="false" Mask="true"/>
   <Config Name="Timezone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Optional timezone (for example Europe/Berlin)." Type="Variable" Display="advanced-hide" Required="false" Mask="false">Europe/Berlin</Config>
   <Changes>[b]2026-12-17[/b]&#xD;
 - Renamed from SponsorsHelper and merged with flaresolverr-next into one image&#xD;
-- Embedded FlareSolverr browser API on port 8191 with safe browser defaults&#xD;
+- Embedded FlareSolverr browser API on port 8191 with built-in browser configuration&#xD;
 - No separate FlareSolverr URL setting required&#xD;
 &#xD;
 [b]2026-12-14[/b]&#xD;
