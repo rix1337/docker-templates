@@ -7,8 +7,8 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/rix1337/QuasarrCompanion/issues</Support>
-  <Project>https://github.com/rix1337/QuasarrCompanion</Project>
+  <Support>https://github.com/rix1337/Quasarr/issues</Support>
+  <Project>https://github.com/rix1337/Quasarr/</Project>
   <Overview>QuasarrCompanion is the all-in-one companion for Quasarr: it solves CAPTCHAs and decrypts links when sponsored, and includes the embedded FlareSolverr-compatible browser API on port 8191.&#xD;
 &#xD;
 Point Quasarr's QuasarrCompanion URL setting at http://[IP]:8191/v1. The embedded browser API needs no additional configuration; safe browser defaults are built in.&#xD;
