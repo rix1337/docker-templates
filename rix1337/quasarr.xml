@@ -11,13 +11,13 @@
   <Project>https://github.com/rix1337/Quasarr/</Project>
   <Overview>Quasarr connects JDownloader 2 to Radarr, Sonarr, Lidarr and Magazarr. Add Quasarr to your apps as a Newznab indexer and a SABnzbd download client. JDownloader handles the downloads.&#xD;
 &#xD;
-Open the Web UI to connect your My JDownloader account and add your sites. Set up any missing logins, metadata services or FlareSolverr from the warnings on Overview. The CAPTCHA queue shows which downloads need your help.&#xD;
+Open the Web UI to connect your My JDownloader account and add your sites. Set up any missing logins, metadata services or QuasarrCompanion from the warnings on Overview. The CAPTCHA queue shows which downloads need your help.&#xD;
 &#xD;
 For site lists and setup instructions, see https://github.com/rix1337/Quasarr?tab=readme-ov-file#adding-sites</Overview>
   <Category>Downloaders</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/quasarr.xml</TemplateURL>
-  <Date>2026-12-14</Date>
+  <Date>2026-12-17</Date>
   <Icon>https://raw.githubusercontent.com/rix1337/Quasarr/main/Quasarr.png</Icon>
   <ExtraParams>--log-opt max-size=50m</ExtraParams>
   <PostArgs/>
@@ -35,7 +35,10 @@ For site lists and setup instructions, see https://github.com/rix1337/Quasarr?ta
   <Config Name="Password" Target="PASS" Default="" Mode="" Description="Password for authentication. Required when using form-based or basic authentication." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Timezone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Optional. Timezone (e.g., Europe/Berlin). Incorrect values may cause HTTPS/SSL certificate validation issues." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
   <Config Name="Console and log language" Target="QUASARR_LANGUAGE" Default="" Mode="" Description="Leave blank for English, enter en, de, fr or es, or use auto to follow the timezone. Choose the Web UI language separately in your browser." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
-  <Changes>[b]2026-12-14[/b]&#xD;
+  <Changes>[b]2026-12-17[/b]&#xD;
+- Reference QuasarrCompanion in setup hint&#xD;
+&#xD;
+[b]2026-12-14[/b]&#xD;
 - Quasarr 7 setup, shared Web UI and API port, and optional language setting&#xD;
 &#xD;
 [b]2026-11-02[/b]&#xD;
