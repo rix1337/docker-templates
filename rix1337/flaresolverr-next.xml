@@ -9,15 +9,13 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/rix1337/flaresolverr-next/issues</Support>
   <Project>https://github.com/rix1337/flaresolverr-next</Project>
-  <Overview>flaresolverr-next is a FlareSolverr build for Quasarr. It passes site security checks in a real browser and adds executeJs results, trusted clicks and a Google reCAPTCHA solver.&#xD;
-&#xD;
-Use it as a drop-in replacement for FlareSolverr: point Quasarr at http://[IP]:8191/v1.&#xD;
+  <Overview>flaresolverr-next is the browser-check companion for Quasarr. Supported only with Quasarr: point Quasarr at http://[IP]:8191/v1. Other uses are unsupported.&#xD;
 &#xD;
 Optional: when a site shows an interactive reCAPTCHA, flaresolverr-next can hand the token solve to 2Captcha. Sign up at https://2captcha.com/?from=27506687 and enter your API key below. Without a key, it only tries the reCAPTCHA checkbox.</Overview>
   <Category>Network:Proxy Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8191]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/flaresolverr-next.xml</TemplateURL>
-  <Date>2026-11-04</Date>
+  <Date>2026-12-16</Date>
   <Icon>https://raw.githubusercontent.com/rix1337/flaresolverr-next/master/resources/flaresolverr_logo.png</Icon>
   <ExtraParams>--log-opt max-size=50m --tmpfs /tmp:size=256M,mode=1777</ExtraParams>
   <PostArgs/>
@@ -36,7 +34,10 @@ Optional: when a site shows an interactive reCAPTCHA, flaresolverr-next can hand
   <Config Name="Proxy Username" Target="PROXY_USERNAME" Default="" Mode="" Description="Optional username for the proxy." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
   <Config Name="Proxy Password" Target="PROXY_PASSWORD" Default="" Mode="" Description="Optional password for the proxy." Type="Variable" Display="advanced-hide" Required="false" Mask="true"/>
   <Config Name="Timezone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Optional timezone (for example Europe/Berlin)." Type="Variable" Display="advanced-hide" Required="false" Mask="false">Europe/Berlin</Config>
-  <Changes>[b]2026-11-04[/b]&#xD;
+  <Changes>[b]2026-12-16[/b]&#xD;
+- Clarify Quasarr-only support&#xD;
+&#xD;
+[b]2026-11-04[/b]&#xD;
 - Initial template&#xD;
 - Optional 2Captcha fallback for Google reCAPTCHA</Changes>
 </Container>
