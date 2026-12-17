@@ -20,7 +20,7 @@ Optional: sign up for https://2captcha.com/?from=27506687 and provide your API K
   <WebUI>http://[IP]:[PORT:8191]/health</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/quasarrcompanion.xml</TemplateURL>
   <Date>2026-12-17</Date>
-  <Icon>https://raw.githubusercontent.com/rix1337/Quasarr/main/QuasarrCompanion.png</Icon>
+  <Icon>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/quasarrcompanion.png</Icon>
   <ExtraParams>--log-opt max-size=50m --tmpfs /tmp:size=256M,mode=1777</ExtraParams>
   <PostArgs/>
   <CPUset/>
@@ -39,6 +39,7 @@ Optional: sign up for https://2captcha.com/?from=27506687 and provide your API K
 - Renamed from SponsorsHelper and merged with flaresolverr-next into one image&#xD;
 - Embedded FlareSolverr browser API on port 8191 with built-in browser configuration&#xD;
 - No separate FlareSolverr URL setting required&#xD;
+- Updated app icon
 &#xD;
 [b]2026-12-14[/b]&#xD;
 - Updated the API key instructions for Quasarr 7&#xD;
