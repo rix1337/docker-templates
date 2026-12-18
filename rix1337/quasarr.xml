@@ -9,15 +9,13 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/rix1337/Quasarr/issues</Support>
   <Project>https://github.com/rix1337/Quasarr/</Project>
-  <Overview>Quasarr connects JDownloader 2 to Radarr, Sonarr, Lidarr and Magazarr. Add Quasarr to your apps as a Newznab indexer and a SABnzbd download client. JDownloader handles the downloads.&#xD;
+  <Overview>Search built-in sites from Radarr, Sonarr, Lidarr and Magazarr and send downloads to JDownloader 2. Add sites with the template editor. Solve CAPTCHAs in your browser or connect an eligible GitHub account for automatic solving.&#xD;
 &#xD;
-Open the Web UI to connect your My JDownloader account and add your sites. Set up any missing logins, metadata services or QuasarrCompanion from the warnings on Overview. The CAPTCHA queue shows which downloads need your help.&#xD;
-&#xD;
-For site lists and setup instructions, see https://github.com/rix1337/Quasarr?tab=readme-ov-file#adding-sites</Overview>
+New to Quasarr 8? Open the container log for the first admin password. Open the Web UI and follow setup. Upgrading to 8? Keep your existing /config mapping and stop the old companion container.</Overview>
   <Category>Downloaders</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/quasarr.xml</TemplateURL>
-  <Date>2026-12-17</Date>
+  <Date>2026-12-18</Date>
   <Icon>https://raw.githubusercontent.com/rix1337/Quasarr/main/Quasarr.png</Icon>
   <ExtraParams>--log-opt max-size=50m</ExtraParams>
   <PostArgs/>
@@ -28,15 +26,16 @@ For site lists and setup instructions, see https://github.com/rix1337/Quasarr?ta
   <ReadMe>https://github.com/rix1337/Quasarr#readme</ReadMe>
   <Config Name="Web UI and API" Target="8080" Default="8080" Mode="tcp" Description="One port for setup, the dashboard, browser scripts and connected apps." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/quasarr" Mode="rw" Description="Persistent configuration storage for Quasarr settings and state." Type="Path" Display="advanced-hide" Required="true" Mask="false">/mnt/user/appdata/quasarr</Config>
-  <Config Name="Internal Address" Target="INTERNAL_ADDRESS" Default="http://192.168.1.1:8080" Mode="" Description="Required. Full URL including protocol and port. Must be reachable by Radarr, Sonarr, Lidarr and Magazarr." Type="Variable" Display="always" Required="true" Mask="false">http://192.168.1.1:8080</Config>
+  <Config Name="Internal Address" Target="INTERNAL_ADDRESS" Default="" Mode="" Description="Optional override. Full URL including protocol and port. Must be reachable by Radarr, Sonarr, Lidarr and Magazarr." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="External Address" Target="EXTERNAL_ADDRESS" Default="" Mode="" Description="Optional. For reverse proxy setups. Always protect external access with authentication." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
   <Config Name="Auth Mode" Target="AUTH" Default="form" Mode="" Description="Authentication mode. Use 'form' for session-based login or 'basic' for HTTP Basic Authentication." Type="Variable" Display="advanced-hide" Required="false" Mask="false">form</Config>
-  <Config Name="Username" Target="USER" Default="" Mode="" Description="Username for authentication. Required when using form-based or basic authentication." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Password" Target="PASS" Default="" Mode="" Description="Password for authentication. Required when using form-based or basic authentication." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Username" Target="USER" Default="" Mode="" Description="Optional login name. Defaults to admin on new installs." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Password" Target="PASS" Default="" Mode="" Description="Optional password override. New installs show a generated password in the first startup log." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Timezone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Optional. Timezone (e.g., Europe/Berlin). Incorrect values may cause HTTPS/SSL certificate validation issues." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
   <Config Name="Console and log language" Target="QUASARR_LANGUAGE" Default="" Mode="" Description="Leave blank for English, enter en, de, fr or es, or use auto to follow the timezone. Choose the Web UI language separately in your browser." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
-  <Changes>[b]2026-12-17[/b]&#xD;
-- Reference QuasarrCompanion in setup hint&#xD;
+  <Changes>[b]2026-12-18[/b]&#xD;
+- Quasarr 8 includes the browser runtime. GitHub sign-in is available in Settings with Web UI authentication enabled.&#xD;
+[b]2026-12-17[/b]&#xD;
 &#xD;
 [b]2026-12-14[/b]&#xD;
 - Quasarr 7 setup, shared Web UI and API port, and optional language setting&#xD;
