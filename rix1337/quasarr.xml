@@ -9,13 +9,15 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/rix1337/Quasarr/issues</Support>
   <Project>https://github.com/rix1337/Quasarr/</Project>
-  <Overview>Search built-in sites from Radarr, Sonarr, Lidarr and Magazarr and send downloads to JDownloader 2. Add sites with the template editor. Solve CAPTCHAs in your browser or connect an eligible GitHub account under Settings → Connections for automatic solving.&#xD;
+  <Overview>Quasarr emulates a Newznab indexer and a SABnzbd download client so Radarr, Sonarr, Lidarr, and Magazarr can find releases and send them to JDownloader. It handles CAPTCHA-protected links, too. No NZBs, no torrents.&#xD;
 &#xD;
-New to Quasarr 8? Open the container log for the first admin password. Open the Web UI and follow setup. Upgrading to 8? Keep your existing /config mapping and stop the old companion container.</Overview>
+Use the template editor to add sites. Solve CAPTCHAs in your browser, or enable automatic solving in Settings → CAPTCHA solving with an eligible monthly sponsor or contributor account.&#xD;
+&#xD;
+Open the Web UI to complete setup. On a fresh install, sign in as admin with the password printed in the first startup log. If you're upgrading from before Quasarr 8, keep your /config mapping and stop the old companion container.</Overview>
   <Category>Downloaders</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/quasarr.xml</TemplateURL>
-  <Date>2026-12-18</Date>
+  <Date>2026-12-19</Date>
   <Icon>https://raw.githubusercontent.com/rix1337/Quasarr/main/Quasarr.png</Icon>
   <ExtraParams>--log-opt max-size=50m</ExtraParams>
   <PostArgs/>
@@ -33,10 +35,12 @@ New to Quasarr 8? Open the container log for the first admin password. Open the 
   <Config Name="Password" Target="PASS" Default="" Mode="" Description="Optional password override. New installs show a generated password in the first startup log." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Timezone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Optional. Timezone (e.g., Europe/Berlin). Incorrect values may cause HTTPS/SSL certificate validation issues." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
   <Config Name="Console and log language" Target="QUASARR_LANGUAGE" Default="" Mode="" Description="Leave blank for English, enter en, de, fr or es, or use auto to follow the timezone. Choose the Web UI language separately in your browser." Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
-  <Changes>[b]2026-12-18[/b]&#xD;
+  <Changes>[b]2026-12-19[/b]&#xD;
+- 8.0.6 queues searches when all workers are busy and caches eligible late results for retries.&#xD;
+&#xD;
+[b]2026-12-18[/b]&#xD;
 - 8.0.1 moves GitHub account and its status to Settings → Connections.&#xD;
 - Quasarr 8 includes the browser runtime. GitHub sign-in is available in Settings with Web UI authentication enabled.&#xD;
-[b]2026-12-17[/b]&#xD;
 &#xD;
 [b]2026-12-14[/b]&#xD;
 - Quasarr 7 setup, shared Web UI and API port, and optional language setting&#xD;
