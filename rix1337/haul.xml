@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Haul</Name>
+  <Repository>tristanteu/haul:latest</Repository>
+  <Registry>https://hub.docker.com/r/tristanteu/haul</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/firsttris/haul/issues</Support>
+  <Project>https://github.com/firsttris/haul</Project>
+  <Overview>Haul is a lightweight, self-hosted download manager for file hosters, cloud storage and video sites. It queues, downloads and extracts files, and shows live progress in its Web UI. An alternative to JDownloader and pyLoad. Currently in beta.&#xD;
+&#xD;
+Before installing, run "openssl rand -hex 32" in the Unraid terminal and paste the result into App Secret. Keep a copy: without it, saved hoster accounts cannot be read.&#xD;
+&#xD;
+Open the Web UI right after the first start to create your login, then add your hoster accounts under Accounts &amp; plugins.</Overview>
+  <Category>Downloaders</Category>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rix1337/docker-templates/main/rix1337/haul.xml</TemplateURL>
+  <Date>2026-12-22</Date>
+  <Icon>https://raw.githubusercontent.com/firsttris/haul/main/extension/icons/icon128.png</Icon>
+  <ExtraParams>--user 99:100 --log-opt max-size=50m</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <ReadMe>https://github.com/firsttris/haul#readme</ReadMe>
+  <Config Name="Web UI and API" Target="8080" Default="8085" Mode="tcp" Description="Port for the Web UI, the API and the browser extension." Type="Port" Display="always" Required="true" Mask="false">8085</Config>
+  <Config Name="App Secret" Target="APP_SECRET" Default="" Mode="" Description="Required. Encrypts saved account passwords. Generate it with: openssl rand -hex 32. Keep a copy and do not change it later." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Downloads" Target="/data" Default="/mnt/user/downloads/haul" Mode="rw" Description="One folder for everything. Finished packages each get their own folder; files in progress sit next to them as .part files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/downloads/haul</Config>
+  <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/haul" Mode="rw" Description="Database, your own hoster plugins and scripts." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/haul</Config>
+  <Config Name="Username" Target="HAUL_USER" Default="" Mode="" Description="Optional. Creates the login on the first start. Set it together with Password, or leave both blank to create the login in the Web UI." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Password" Target="HAUL_PASSWORD" Default="" Mode="" Description="Optional. Password for the login created on the first start." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Cloudflare solver" Target="HAUL_CF_SOLVER" Default="" Mode="" Description="Optional. Address of Byparr or FlareSolverr, e.g. http://192.168.1.10:8191. Needed for hosters behind Cloudflare's browser check. The address in Haul's settings takes precedence." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Captcha service" Target="HAUL_CAPTCHA_SOLVER" Default="" Mode="" Description="Optional. 2captcha, capsolver, anticaptcha, ohmycaptcha or custom. A service chosen in Haul's settings takes precedence." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Captcha service API key" Target="HAUL_CAPTCHA_SOLVER_KEY" Default="" Mode="" Description="Optional. API key for the captcha service." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Captcha service address" Target="HAUL_CAPTCHA_SOLVER_URL" Default="" Mode="" Description="Only needed for ohmycaptcha and custom, e.g. http://192.168.1.10:8000." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Click'n'Load listener" Target="HAUL_CNL_LISTEN" Default="off" Mode="" Description="Off by default. Haul's browser extension handles Click'n'Load through the Web UI port and does not need this." Type="Variable" Display="advanced-hide" Required="false" Mask="false">off</Config>
+  <Config Name="Finished folder" Target="HAUL_DONE_DIR" Default="/data" Mode="" Description="Container path for finished downloads." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/data</Config>
+  <Config Name="In-progress folder" Target="HAUL_TMP_DIR" Default="/data" Mode="" Description="Container path for unfinished downloads. Set it to /data/tmp to keep them in a subfolder." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/data</Config>
+  <Config Name="Log level" Target="RUST_LOG" Default="info,sqlx=warn" Mode="" Description="Use info,haul=debug to also save the hoster pages of failed downloads." Type="Variable" Display="advanced-hide" Required="false" Mask="false">info,sqlx=warn</Config>
+  <Changes>[b]2026-12-22[/b]&#xD;
+- Initial template</Changes>
+</Container>
